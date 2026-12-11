@@ -3,77 +3,139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgentDesk — AI Content Studio</title>
+  <title>AgentDesk — Editorial AI Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col md:flex-row">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col md:flex-row selection:bg-indigo-500/30">
 
   <!-- Mobile Top Nav -->
-  <header class="md:hidden bg-slate-900 border-b border-slate-800 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <span class="text-xl">⚡</span>
-      <span class="font-bold text-white">AgentDesk</span>
+  <header class="md:hidden bg-slate-900/90 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center justify-between gap-2 overflow-x-auto">
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-xs font-bold text-white">A</div>
+      <span class="font-semibold tracking-tight text-white">AgentDesk</span>
     </div>
-    <div class="flex gap-2 text-xs">
-      <button onclick="switchTab('pipeline')" id="m-nav-pipeline" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium">Pipeline</button>
-      <button onclick="switchTab('archive')" id="m-nav-archive" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300">Archive (<span id="mArchiveCount">0</span>)</button>
+    <div class="flex gap-1.5 text-xs shrink-0">
+      <button onclick="switchTab('pipeline')" id="m-nav-pipeline" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-medium">Studio</button>
+      <button onclick="switchTab('archive')" id="m-nav-archive" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300">Archive (<span id="mArchiveCount">0</span>)</button>
+      <button onclick="switchTab('analytics')" id="m-nav-analytics" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300">Analytics</button>
+      <button onclick="switchTab('agents')" id="m-nav-agents" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300">Agents</button>
     </div>
   </header>
 
-  <!-- Desktop Sidebar -->
-  <aside class="w-64 bg-slate-900 border-r border-slate-800 p-6 hidden md:flex flex-col justify-between shrink-0">
+  <!-- Desktop Left Sidebar -->
+  <aside id="leftSidebar" class="w-72 bg-slate-900/70 backdrop-blur-xl border-r border-slate-800/80 p-5 hidden md:flex flex-col justify-between shrink-0">
     <div>
-      <div class="flex items-center gap-2 mb-8">
-        <span class="text-2xl">⚡</span>
+      <!-- Brand -->
+      <div class="flex items-center gap-3 mb-7 px-1">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 text-sm font-bold text-white">
+          A
+        </div>
         <div>
-          <h1 class="text-lg font-bold tracking-tight text-white leading-none">AgentDesk</h1>
-          <p class="text-[11px] text-slate-400 mt-1">Multi-Agent Studio</p>
+          <h1 class="text-base font-semibold tracking-tight text-white leading-none">AgentDesk</h1>
+          <p class="text-[11px] text-slate-400 mt-1">Editorial AI Studio</p>
         </div>
       </div>
 
-      <nav class="space-y-2 text-sm">
-        <button onclick="switchTab('pipeline')" id="nav-pipeline" class="w-full text-left px-3 py-2.5 rounded-lg bg-indigo-600 text-white font-medium">
-          🛠️ Active Pipeline
+      <!-- Navigation -->
+      <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-500 px-3 mb-2">Workspace</p>
+      <nav class="space-y-1 text-sm mb-6">
+        <button onclick="switchTab('pipeline')" id="nav-pipeline" class="w-full flex items-center gap-2.5 text-left px-3 py-2.5 rounded-lg bg-indigo-600/90 text-white font-medium shadow-sm">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+          Editorial Studio
         </button>
-        <button onclick="switchTab('archive')" id="nav-archive" class="w-full text-left px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition">
-          📂 Saved Archive (<span id="archiveCount">0</span>)
+        <button onclick="switchTab('archive')" id="nav-archive" class="w-full flex items-center gap-2.5 text-left px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800/70 hover:text-white transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+          Saved Archive (<span id="archiveCount">0</span>)
+        </button>
+        <button onclick="switchTab('analytics')" id="nav-analytics" class="w-full flex items-center gap-2.5 text-left px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800/70 hover:text-white transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+          Quality Analytics
+        </button>
+        <button onclick="switchTab('agents')" id="nav-agents" class="w-full flex items-center gap-2.5 text-left px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800/70 hover:text-white transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25z"/></svg>
+          Agent Architecture
         </button>
       </nav>
 
-      <div class="mt-8 p-3.5 bg-slate-950/70 border border-slate-800 rounded-xl text-xs text-slate-400 space-y-1.5">
-        <p class="font-semibold text-slate-300 mb-1">⌨️ Shortcuts & Gestures</p>
-        <p><kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-200">/</kbd> Focus search</p>
-        <p><kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-200">Enter</kbd> Scout trends</p>
-        <p><span class="text-slate-300">Swipe L/R</span> Switch tabs</p>
+      <!-- Editorial Preferences (Classy & Useful) -->
+      <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-500 px-3 mb-2">Editorial Voice</p>
+      <div class="space-y-2.5 px-1 mb-6 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">Target Audience</label>
+          <select id="audienceSelect" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+            <option value="General Readers">General Readers</option>
+            <option value="Founders & Executives">Founders & Executives</option>
+            <option value="Software Engineers">Software Engineers</option>
+            <option value="Students & Researchers">Students & Researchers</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Output Format</label>
+          <select id="formatSelect" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+            <option value="Editorial Blog Article">Editorial Blog Article</option>
+            <option value="LinkedIn Thought Leadership">LinkedIn Thought Leadership</option>
+            <option value="Executive Brief">Executive Brief</option>
+            <option value="Newsletter Dispatch">Newsletter Dispatch</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-500 px-3 mb-2">Studio Actions</p>
+      <div class="space-y-1.5 text-xs mb-5">
+        <button onclick="toggleFocusMode()" id="focusModeBtn" class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-indigo-500 text-slate-300 transition">
+          <span>Focus Reading Mode</span>
+          <span id="focusBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">OFF</span>
+        </button>
+        <button onclick="resetPipeline()" class="w-full text-left px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-slate-600 text-slate-300 transition">
+          New Session / Reset
+        </button>
+        <button onclick="exportAllArchive()" class="w-full text-left px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-emerald-600 text-slate-300 transition">
+          Export Archive (.json)
+        </button>
       </div>
     </div>
 
-    <div class="text-xs text-slate-500 border-t border-slate-800 pt-4">
-      <p>Model: <span class="text-slate-300">gemini-3.5-flash-lite</span></p>
-      <p class="mt-1">Status: <span class="text-emerald-400">● Online</span></p>
+    <!-- Live Agent Status Footer -->
+    <div class="text-xs text-slate-500 border-t border-slate-800/80 pt-4 space-y-1.5">
+      <div class="flex justify-between">
+        <span>Engine</span>
+        <span class="text-slate-300">gemini-3.5-flash-lite</span>
+      </div>
+      <div class="flex justify-between">
+        <span>Agent Status</span>
+        <span id="sidebarAgentStatus" class="text-emerald-400 font-medium">● Idle</span>
+      </div>
     </div>
   </aside>
 
-  <!-- Main Content (Swipeable area) -->
+  <!-- Main Content -->
   <main id="swipeArea" class="flex-1 p-4 sm:p-6 md:p-10 max-w-6xl mx-auto w-full">
 
     <!-- Top KPI Row -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-xs text-slate-400 uppercase">Pipeline Status</p>
-        <p id="kpiStatus" class="text-lg sm:text-xl font-bold text-white mt-1">Idle</p>
+    <div id="kpiRow" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6">
+      <div class="bg-slate-900/70 border border-slate-800/90 rounded-xl p-4">
+        <p class="text-[11px] text-slate-400 uppercase tracking-wider">Pipeline</p>
+        <p id="kpiStatus" class="text-lg sm:text-xl font-semibold text-white mt-1">Idle</p>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-xs text-slate-400 uppercase">Topics Found</p>
-        <p id="kpiTopics" class="text-lg sm:text-xl font-bold text-indigo-400 mt-1">0</p>
+      <div class="bg-slate-900/70 border border-slate-800/90 rounded-xl p-4">
+        <p class="text-[11px] text-slate-400 uppercase tracking-wider">Topics Scouted</p>
+        <p id="kpiTopics" class="text-lg sm:text-xl font-semibold text-indigo-400 mt-1">0</p>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-xs text-slate-400 uppercase">Draft Score</p>
-        <p id="kpiScore" class="text-lg sm:text-xl font-bold text-amber-400 mt-1">N/A</p>
+      <div class="bg-slate-900/70 border border-slate-800/90 rounded-xl p-4">
+        <p class="text-[11px] text-slate-400 uppercase tracking-wider">Editorial Score</p>
+        <p id="kpiScore" class="text-lg sm:text-xl font-semibold text-amber-400 mt-1">N/A</p>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-xs text-slate-400 uppercase">Saved Articles</p>
-        <p id="kpiSaved" class="text-lg sm:text-xl font-bold text-emerald-400 mt-1">0</p>
+      <div class="bg-slate-900/70 border border-slate-800/90 rounded-xl p-4">
+        <p class="text-[11px] text-slate-400 uppercase tracking-wider">Saved Library</p>
+        <p id="kpiSaved" class="text-lg sm:text-xl font-semibold text-emerald-400 mt-1">0</p>
       </div>
     </div>
 
@@ -83,37 +145,36 @@
     <!-- TAB 1: ACTIVE PIPELINE -->
     <section id="tab-pipeline">
       <!-- Search & Controls -->
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-6 mb-6">
-        <label class="block text-sm font-semibold text-slate-300 mb-2">1. Research Niche & Style Controls</label>
-        <div class="flex flex-col sm:flex-row gap-3 mb-3">
-          <input id="nicheInput" type="text" placeholder="Enter a niche (or press / to focus)..."
-                 class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <div id="researchCard" class="bg-slate-900/70 border border-slate-800/90 rounded-2xl p-5 sm:p-6 mb-6">
+        <label class="block text-sm font-medium text-slate-200 mb-2.5">1. Discover Trends in Your Niche</label>
+        <div class="flex flex-col sm:flex-row gap-3 mb-3.5">
+          <input id="nicheInput" type="text" placeholder="Enter a topic or industry (press / to focus)..."
+                 class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/70" />
           <button id="researchBtn" onclick="runResearch()"
-                  class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-6 py-2.5 rounded-lg transition disabled:opacity-50">
-            🔎 Scout Trends
+                  class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-6 py-2.5 rounded-xl transition disabled:opacity-50 shadow-lg shadow-indigo-600/20">
+            Scout Trends
           </button>
         </div>
 
-        <!-- Quick-pick chips + Tone/Length selectors -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="text-slate-400">Quick try:</span>
-            <button onclick="quickNiche('AI in Healthcare')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-indigo-600 text-slate-200 transition">AI in Healthcare</button>
-            <button onclick="quickNiche('EV Charging Infrastructure')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-indigo-600 text-slate-200 transition">EV Infrastructure</button>
-            <button onclick="quickNiche('Agentic AI Workflows')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-indigo-600 text-slate-200 transition">Agentic AI</button>
-            <button onclick="quickNiche('Sustainable Tech')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-indigo-600 text-slate-200 transition">Sustainable Tech</button>
+            <span class="text-slate-500">Presets:</span>
+            <button onclick="quickNiche('AI in Healthcare')" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-indigo-600 text-slate-300 hover:text-white transition">AI in Healthcare</button>
+            <button onclick="quickNiche('EV Charging Infrastructure')" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-indigo-600 text-slate-300 hover:text-white transition">EV Infrastructure</button>
+            <button onclick="quickNiche('Agentic AI Workflows')" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-indigo-600 text-slate-300 hover:text-white transition">Agentic AI</button>
+            <button onclick="quickNiche('Clean Energy Tech')" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-indigo-600 text-slate-300 hover:text-white transition">Clean Energy</button>
           </div>
 
           <div class="flex items-center gap-2 text-xs">
-            <select id="toneSelect" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-none">
-              <option value="Professional & Editorial">Tone: Professional</option>
-              <option value="Punchy LinkedIn Post">Tone: LinkedIn</option>
-              <option value="Casual & Conversational">Tone: Casual</option>
+            <select id="toneSelect" class="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-300 focus:outline-none">
+              <option value="Professional & Editorial">Tone: Editorial</option>
+              <option value="Punchy & Persuasive">Tone: Persuasive</option>
+              <option value="Casual & Conversational">Tone: Conversational</option>
               <option value="Deep Technical">Tone: Technical</option>
             </select>
-            <select id="lengthSelect" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-none">
-              <option value="Short (under 200 words)">Length: Short</option>
-              <option value="Medium (350-450 words)">Length: Medium</option>
+            <select id="lengthSelect" class="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-300 focus:outline-none">
+              <option value="Short (under 200 words)">Length: Concise</option>
+              <option value="Medium (350-450 words)">Length: Standard</option>
             </select>
           </div>
         </div>
@@ -121,22 +182,24 @@
 
       <!-- Topic Cards -->
       <div id="topicsSection" class="hidden mb-6">
-        <h2 class="text-lg font-bold text-white mb-3">2. Select a Trending Topic</h2>
+        <h2 class="text-base font-semibold text-white mb-3">2. Select a Trend Angle</h2>
         <div id="topicsGrid" class="grid gap-4 md:grid-cols-3"></div>
       </div>
 
       <!-- Workspace: Article + Review -->
       <div id="workspaceSection" class="hidden grid gap-6 lg:grid-cols-5">
-        <!-- Article Card (3 cols) -->
-        <div class="lg:col-span-3 bg-slate-900 border border-slate-800 rounded-xl p-6">
-          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+        <!-- Article Card -->
+        <div id="articleCol" class="lg:col-span-3 bg-slate-900/70 border border-slate-800/90 rounded-2xl p-6 sm:p-7">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-5 pb-3 border-b border-slate-800/80">
             <div class="flex items-center gap-2">
-              <h2 class="text-lg font-bold text-white">✍️ Generated Draft</h2>
-              <span id="versionBadge" class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">Draft v1</span>
+              <span id="versionBadge" class="text-xs bg-indigo-950 text-indigo-300 border border-indigo-800/70 px-2.5 py-1 rounded-full font-medium">Draft v1</span>
+              <span id="wordCountBadge" class="text-xs text-slate-400">0 words • 1 min read</span>
             </div>
             <div class="flex items-center gap-2">
-              <span id="wordCountBadge" class="text-xs text-slate-400">0 words • 1 min read</span>
-              <button id="editToggleBtn" onclick="toggleEditMode()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg transition">
+              <button id="speakBtn" onclick="toggleSpeak()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg transition">
+                🔊 Listen
+              </button>
+              <button id="editToggleBtn" onclick="toggleEditMode()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg transition">
                 ✏️ Edit
               </button>
             </div>
@@ -144,70 +207,71 @@
 
           <!-- Read Mode -->
           <div id="readView">
-            <h3 id="artTitle" class="text-2xl font-bold text-indigo-400 mb-3"></h3>
-            <p id="artHook" class="text-slate-300 italic border-l-2 border-indigo-500 pl-3 mb-4 text-sm"></p>
-            <div id="artBody" class="text-slate-200 whitespace-pre-line leading-relaxed text-sm mb-5"></div>
-            <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-lg text-sm text-slate-300 mb-5">
-              <strong class="text-indigo-400">Call to Action:</strong> <span id="artCta"></span>
+            <h3 id="artTitle" class="font-editorial text-2xl sm:text-3xl font-bold text-white leading-snug mb-3"></h3>
+            <p id="artHook" class="text-indigo-200/90 italic border-l-2 border-indigo-500 pl-3.5 mb-5 text-sm leading-relaxed"></p>
+            <div id="artBody" class="text-slate-200 whitespace-pre-line leading-relaxed text-[15px] mb-6"></div>
+            <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl text-sm text-slate-300 mb-6">
+              <span class="text-xs uppercase tracking-wider text-indigo-400 font-semibold block mb-1">Call to Action</span>
+              <span id="artCta"></span>
             </div>
           </div>
 
           <!-- Inline Edit Mode -->
-          <div id="editView" class="hidden space-y-3 mb-5">
-            <input id="editTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-indigo-300 font-bold" />
+          <div id="editView" class="hidden space-y-3 mb-6">
+            <input id="editTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-semibold" />
             <textarea id="editHook" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"></textarea>
-            <textarea id="editBody" rows="8" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"></textarea>
+            <textarea id="editBody" rows="9" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"></textarea>
             <input id="editCta" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200" />
             <button onclick="saveInlineEdit()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium px-4 py-2 rounded-lg">
-              ✅ Save Changes
+              Save Edits
             </button>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button onclick="copyArticle(this)" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium py-2.5 rounded-lg transition">
-              📋 Copy Text
+            <button onclick="copyArticle(this)" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium py-2.5 rounded-xl transition">
+              Copy Text
             </button>
-            <button onclick="saveToArchive()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium py-2.5 rounded-lg transition">
-              💾 Save
+            <button onclick="saveToArchive()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium py-2.5 rounded-xl transition">
+              Save to Library
             </button>
-            <button onclick="downloadArticle('txt')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium py-2.5 rounded-lg transition">
-              📥 .TXT
+            <button onclick="downloadArticle('txt')" class="bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-medium py-2.5 rounded-xl transition">
+              Export .TXT
             </button>
-            <button onclick="downloadArticle('md')" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium py-2.5 rounded-lg transition">
-              📥 .MD
+            <button onclick="downloadArticle('md')" class="bg-teal-600/90 hover:bg-teal-500 text-white text-xs font-medium py-2.5 rounded-xl transition">
+              Export .MD
             </button>
           </div>
         </div>
 
-        <!-- Review Card (2 cols) -->
-        <div id="reviewCard" class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-6 h-fit">
-          <div class="flex justify-between items-center mb-4">
-            <h2 class="text-lg font-bold text-white">🧐 Editorial Review</h2>
-            <span id="scoreBadge" class="text-lg font-bold px-3 py-1 rounded-lg"></span>
+        <!-- Review Card -->
+        <div id="reviewCard" class="lg:col-span-2 bg-slate-900/70 border border-slate-800/90 rounded-2xl p-6 h-fit">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-800/80">
+            <h2 class="text-base font-semibold text-white">Editorial Audit</h2>
+            <span id="scoreBadge" class="text-base font-bold px-3 py-1 rounded-lg"></span>
           </div>
 
           <div class="space-y-4 text-sm">
             <div>
-              <p class="font-semibold text-emerald-400 mb-1">✅ Strengths</p>
-              <ul id="revStrengths" class="list-disc list-inside text-slate-300 space-y-1"></ul>
+              <p class="text-xs uppercase tracking-wider font-semibold text-emerald-400 mb-1.5">Strengths</p>
+              <ul id="revStrengths" class="list-disc list-inside text-slate-300 space-y-1 text-xs leading-relaxed"></ul>
             </div>
             <div>
-              <p class="font-semibold text-amber-400 mb-1">⚠️ Weaknesses</p>
-              <ul id="revWeaknesses" class="list-disc list-inside text-slate-300 space-y-1"></ul>
+              <p class="text-xs uppercase tracking-wider font-semibold text-amber-400 mb-1.5">Areas to Improve</p>
+              <ul id="revWeaknesses" class="list-disc list-inside text-slate-300 space-y-1 text-xs leading-relaxed"></ul>
             </div>
             <div>
-              <p class="font-semibold text-indigo-400 mb-1">💡 Suggestions</p>
-              <p id="revSuggestions" class="text-slate-300"></p>
+              <p class="text-xs uppercase tracking-wider font-semibold text-indigo-400 mb-1.5">Editor's Note</p>
+              <p id="revSuggestions" class="text-slate-300 text-xs leading-relaxed"></p>
             </div>
             <div>
-              <p class="font-semibold text-slate-400 mb-1">🔍 Fact-Check Notes</p>
-              <p id="revFactCheck" class="text-slate-400 text-xs"></p>
+              <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1.5">Fact-Check Notes</p>
+              <p id="revFactCheck" class="text-slate-400 text-xs leading-relaxed"></p>
             </div>
           </div>
 
           <button id="refineBtn" onclick="runRefinement()"
-                  class="mt-6 w-full bg-amber-600 hover:bg-amber-500 text-white font-medium py-2.5 rounded-lg transition">
-            ✨ Apply Feedback & Re-Score
+                  class="mt-6 w-full bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium py-2.5 rounded-xl transition shadow-lg shadow-amber-600/10">
+            Apply Feedback & Re-Score
           </button>
         </div>
       </div>
@@ -215,26 +279,90 @@
 
     <!-- TAB 2: ARCHIVE -->
     <section id="tab-archive" class="hidden">
-      <div class="flex justify-between items-center mb-4">
-        <h2 class="text-xl font-bold text-white">📂 Saved Articles</h2>
-        <button onclick="clearArchive()" class="text-xs text-red-400 hover:text-red-300 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
-          🗑️ Clear All
-        </button>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <h2 class="text-xl font-semibold text-white">Saved Library</h2>
+        <div class="flex gap-2">
+          <input id="archiveSearch" oninput="renderArchive()" type="text" placeholder="Search saved articles..."
+                 class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          <button onclick="clearArchive()" class="text-xs text-red-400 hover:text-red-300 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
+            Clear All
+          </button>
+        </div>
       </div>
       <div id="archiveList" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 3: QUALITY ANALYTICS -->
+    <section id="tab-analytics" class="hidden space-y-6">
+      <h2 class="text-xl font-semibold text-white">Editorial Quality Analytics</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
+          <p class="text-xs text-slate-400 uppercase tracking-wider">Average Score</p>
+          <p id="statAvgScore" class="text-2xl font-bold text-amber-400 mt-1">N/A</p>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
+          <p class="text-xs text-slate-400 uppercase tracking-wider">Highest Score</p>
+          <p id="statMaxScore" class="text-2xl font-bold text-emerald-400 mt-1">N/A</p>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
+          <p class="text-xs text-slate-400 uppercase tracking-wider">Total Words Archived</p>
+          <p id="statTotalWords" class="text-2xl font-bold text-indigo-400 mt-1">0</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
+        <h3 class="text-sm font-semibold text-slate-300 mb-4">Score Breakdown by Article</h3>
+        <div id="analyticsBars" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: AGENT ARCHITECTURE -->
+    <section id="tab-agents" class="hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-semibold text-white">Multi-Agent Architecture</h2>
+        <p class="text-sm text-slate-400 mt-1">Specialized AI agents communicating through strict Pydantic JSON contracts.</p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <span class="text-[11px] font-semibold bg-indigo-950 text-indigo-300 border border-indigo-800 px-2.5 py-1 rounded-full">01 • Researcher</span>
+          <h3 class="text-base font-semibold text-white mt-3 mb-2">Trend Scout Agent</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Analyzes the niche and returns 3 structured <code class="text-indigo-300">Topic</code> objects (<code class="text-slate-300">title</code>, <code class="text-slate-300">description</code>, <code class="text-slate-300">why_now</code>) validated by <code class="text-indigo-300">TopicReport</code>.</p>
+        </div>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <span class="text-[11px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800 px-2.5 py-1 rounded-full">02 • Writer</span>
+          <h3 class="text-base font-semibold text-white mt-3 mb-2">Writer & Refiner Agent</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Crafts a structured <code class="text-emerald-300">ContentPiece</code> (<code class="text-slate-300">title</code>, <code class="text-slate-300">hook</code>, <code class="text-slate-300">body</code>, <code class="text-slate-300">call_to_action</code>) tuned to the selected audience, format, and tone.</p>
+        </div>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <span class="text-[11px] font-semibold bg-amber-950 text-amber-300 border border-amber-800 px-2.5 py-1 rounded-full">03 • Critic</span>
+          <h3 class="text-base font-semibold text-white mt-3 mb-2">Editorial Director Agent</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Scores drafts 1–10 into a <code class="text-amber-300">ReviewReport</code> with strengths, weaknesses, and fact-check notes, driving the refinement loop.</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 text-sm text-slate-300">
+        <p class="font-semibold text-white mb-1.5">Self-Correction Loop & API Resilience</p>
+        <p class="text-xs text-slate-400 leading-relaxed">Critiques are fed directly back into the Writer Agent for targeted revision, then automatically re-scored by the Reviewer Agent. The FastAPI backend includes exponential backoff retries for <code class="text-slate-300">503</code> and <code class="text-slate-300">429</code> rate spikes.</p>
+      </div>
     </section>
 
   </main>
 
   <script>
+    const TAB_ORDER = ['pipeline', 'archive', 'analytics', 'agents'];
+    let currentTab = 'pipeline';
     let topics = [];
     let currentArticle = null;
     let currentReview = null;
     let isEditing = false;
+    let focusMode = false;
     let archive = JSON.parse(localStorage.getItem('agentdesk_archive') || '[]');
 
-    // Initialize saved archive on load
     renderArchive();
+    renderAnalytics();
     updateArchiveCounts();
 
     function updateArchiveCounts() {
@@ -243,26 +371,74 @@
       document.getElementById('mArchiveCount').textContent = archive.length;
     }
 
-    function switchTab(tab) {
-      document.getElementById('tab-pipeline').classList.toggle('hidden', tab !== 'pipeline');
-      document.getElementById('tab-archive').classList.toggle('hidden', tab !== 'archive');
-
-      const activeDesk = "w-full text-left px-3 py-2.5 rounded-lg bg-indigo-600 text-white font-medium";
-      const idleDesk = "w-full text-left px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition";
-      document.getElementById('nav-pipeline').className = tab === 'pipeline' ? activeDesk : idleDesk;
-      document.getElementById('nav-archive').className = tab === 'archive' ? activeDesk : idleDesk;
-
-      document.getElementById('m-nav-pipeline').className = tab === 'pipeline'
-        ? "px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium"
-        : "px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300";
-      document.getElementById('m-nav-archive').className = tab === 'archive'
-        ? "px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium"
-        : "px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300";
+    function setSidebarAgent(label, active = false) {
+      const el = document.getElementById('sidebarAgentStatus');
+      el.textContent = `● ${label}`;
+      el.className = active ? "text-amber-400 font-medium animate-pulse" : "text-emerald-400 font-medium";
     }
 
-    // Touch Swipe Gestures (Left = Archive, Right = Pipeline)
-    let touchStartX = 0;
-    let touchStartY = 0;
+    function switchTab(tab) {
+      currentTab = tab;
+      TAB_ORDER.forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`nav-${t}`).className = t === tab
+          ? "w-full flex items-center gap-2.5 text-left px-3 py-2.5 rounded-lg bg-indigo-600/90 text-white font-medium shadow-sm"
+          : "w-full flex items-center gap-2.5 text-left px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800/70 hover:text-white transition";
+        document.getElementById(`m-nav-${t}`).className = t === tab
+          ? "px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-medium"
+          : "px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300";
+      });
+      if (tab === 'analytics') renderAnalytics();
+    }
+
+    function toggleFocusMode() {
+      focusMode = !focusMode;
+      document.getElementById('kpiRow').classList.toggle('hidden', focusMode);
+      document.getElementById('researchCard').classList.toggle('hidden', focusMode);
+      document.getElementById('topicsSection').classList.toggle('hidden', focusMode || !topics.length);
+      document.getElementById('reviewCard').classList.toggle('hidden', focusMode);
+      const artCol = document.getElementById('articleCol');
+      artCol.className = focusMode
+        ? "lg:col-span-5 max-w-3xl mx-auto w-full bg-slate-900/90 border border-slate-800 rounded-2xl p-8 sm:p-10 shadow-2xl"
+        : "lg:col-span-3 bg-slate-900/70 border border-slate-800/90 rounded-2xl p-6 sm:p-7";
+      document.getElementById('focusBadge').textContent = focusMode ? "ON" : "OFF";
+      document.getElementById('focusBadge').className = focusMode
+        ? "text-[10px] px-1.5 py-0.5 rounded bg-indigo-600 text-white"
+        : "text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400";
+      if (focusMode) switchTab('pipeline');
+    }
+
+    function resetPipeline() {
+      if (focusMode) toggleFocusMode();
+      window.speechSynthesis?.cancel();
+      topics = [];
+      currentArticle = null;
+      currentReview = null;
+      document.getElementById('nicheInput').value = '';
+      document.getElementById('topicsSection').classList.add('hidden');
+      document.getElementById('workspaceSection').classList.add('hidden');
+      document.getElementById('kpiStatus').textContent = 'Idle';
+      document.getElementById('kpiTopics').textContent = '0';
+      document.getElementById('kpiScore').textContent = 'N/A';
+      setSidebarAgent('Idle', false);
+      clearStatus();
+      switchTab('pipeline');
+    }
+
+    function exportAllArchive() {
+      if (!archive.length) {
+        setStatus("No saved articles to export yet.", "error");
+        return;
+      }
+      const blob = new Blob([JSON.stringify(archive, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'agentdesk_archive.json';
+      a.click();
+    }
+
+    // Touch Swipe Gestures across tabs
+    let touchStartX = 0, touchStartY = 0;
     const swipeArea = document.getElementById('swipeArea');
     swipeArea.addEventListener('touchstart', e => {
       touchStartX = e.changedTouches[0].screenX;
@@ -272,7 +448,9 @@
       const dx = e.changedTouches[0].screenX - touchStartX;
       const dy = e.changedTouches[0].screenY - touchStartY;
       if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        switchTab(dx < 0 ? 'archive' : 'pipeline');
+        const idx = TAB_ORDER.indexOf(currentTab);
+        const nextIdx = dx < 0 ? Math.min(TAB_ORDER.length - 1, idx + 1) : Math.max(0, idx - 1);
+        switchTab(TAB_ORDER[nextIdx]);
       }
     }, { passive: true });
 
@@ -285,6 +463,7 @@
       } else if (e.key === 'Escape') {
         clearStatus();
         if (isEditing) toggleEditMode();
+        if (focusMode) toggleFocusMode();
       }
     });
     document.getElementById('nicheInput').addEventListener('keydown', e => {
@@ -313,8 +492,9 @@
       const niche = document.getElementById('nicheInput').value.trim();
       if (!niche) return setStatus("Please enter a niche first.", "error");
 
-      document.getElementById('kpiStatus').textContent = "Researching...";
-      setStatus(`🔎 Researcher Agent is scouting trends for "${niche}"...`);
+      document.getElementById('kpiStatus').textContent = "Scouting...";
+      setSidebarAgent('Researcher', true);
+      setStatus(`Researcher Agent is scouting trends for "${niche}"...`);
       document.getElementById('researchBtn').disabled = true;
 
       try {
@@ -329,11 +509,13 @@
         topics = data.suggested_topics;
         document.getElementById('kpiTopics').textContent = topics.length;
         document.getElementById('kpiStatus').textContent = "Topics Ready";
+        setSidebarAgent('Idle', false);
         renderTopics();
         clearStatus();
       } catch (err) {
         setStatus(err.message, "error");
         document.getElementById('kpiStatus').textContent = "Error";
+        setSidebarAgent('Idle', false);
       } finally {
         document.getElementById('researchBtn').disabled = false;
       }
@@ -344,20 +526,20 @@
       grid.innerHTML = '';
       topics.forEach((t, i) => {
         const card = document.createElement('div');
-        card.className = "bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-indigo-500 transition";
+        card.className = "bg-slate-900/70 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-500/80 transition";
         card.innerHTML = `
           <div>
-            <h3 class="font-bold text-white mb-2"></h3>
-            <p class="text-xs text-slate-400 mb-3"></p>
-            <p class="text-xs text-amber-400"></p>
+            <h3 class="font-semibold text-white mb-2"></h3>
+            <p class="text-xs text-slate-400 mb-3 leading-relaxed"></p>
+            <p class="text-xs text-amber-400/90"></p>
           </div>
-          <button onclick="writeAndReview(${i})" class="mt-4 w-full bg-slate-800 hover:bg-indigo-600 text-white text-xs font-medium py-2.5 rounded-lg transition">
-            Select & Draft Article
+          <button onclick="writeAndReview(${i})" class="mt-4 w-full bg-slate-800 hover:bg-indigo-600 text-white text-xs font-medium py-2.5 rounded-xl transition">
+            Draft This Angle
           </button>
         `;
         card.querySelector('h3').textContent = t.title;
         card.querySelectorAll('p')[0].textContent = t.description;
-        card.querySelectorAll('p')[1].textContent = `🔥 ${t.why_now}`;
+        card.querySelectorAll('p')[1].textContent = `Why now: ${t.why_now}`;
         grid.appendChild(card);
       });
       document.getElementById('topicsSection').classList.remove('hidden');
@@ -367,13 +549,17 @@
       const baseTopic = topics[index];
       const tone = document.getElementById('toneSelect').value;
       const length = document.getElementById('lengthSelect').value;
+      const audience = document.getElementById('audienceSelect').value;
+      const format = document.getElementById('formatSelect').value;
+
       const topicPayload = {
         ...baseTopic,
-        description: `${baseTopic.description} (Style preference: ${tone}, Target length: ${length})`
+        description: `${baseTopic.description} [Format: ${format} | Audience: ${audience} | Tone: ${tone} | Length: ${length}]`
       };
 
-      document.getElementById('kpiStatus').textContent = "Writing...";
-      setStatus(`✍️ Writer Agent is drafting "${baseTopic.title}" (${tone})...`);
+      document.getElementById('kpiStatus').textContent = "Drafting...";
+      setSidebarAgent('Writer', true);
+      setStatus(`Writer Agent is crafting "${baseTopic.title}" for ${audience}...`);
 
       try {
         const writeRes = await fetch('/api/write', {
@@ -389,16 +575,19 @@
 
         await runReviewStep();
         document.getElementById('kpiStatus').textContent = "Complete";
+        setSidebarAgent('Idle', false);
         clearStatus();
       } catch (err) {
         setStatus(err.message, "error");
         document.getElementById('kpiStatus').textContent = "Error";
+        setSidebarAgent('Idle', false);
       }
     }
 
     async function runReviewStep() {
-      document.getElementById('kpiStatus').textContent = "Reviewing...";
-      setStatus("🧐 Reviewer Agent is auditing draft quality...");
+      document.getElementById('kpiStatus').textContent = "Auditing...";
+      setSidebarAgent('Reviewer', true);
+      setStatus("Editorial Director Agent is auditing draft quality...");
 
       const revRes = await fetch('/api/review', {
         method: 'POST',
@@ -412,7 +601,10 @@
     }
 
     function renderArticle(art, version) {
+      window.speechSynthesis?.cancel();
+      document.getElementById('speakBtn').textContent = '🔊 Listen';
       if (isEditing) toggleEditMode();
+
       document.getElementById('artTitle').textContent = art.title;
       document.getElementById('artHook').textContent = art.hook;
       document.getElementById('artBody').textContent = art.body;
@@ -429,10 +621,10 @@
       const badge = document.getElementById('scoreBadge');
       badge.textContent = `${rev.score}/10`;
       badge.className = rev.score >= 8
-        ? "text-lg font-bold px-3 py-1 rounded-lg bg-emerald-950 text-emerald-400 border border-emerald-800"
+        ? "text-base font-bold px-3 py-1 rounded-lg bg-emerald-950 text-emerald-400 border border-emerald-800"
         : rev.score >= 5
-        ? "text-lg font-bold px-3 py-1 rounded-lg bg-amber-950 text-amber-400 border border-amber-800"
-        : "text-lg font-bold px-3 py-1 rounded-lg bg-red-950 text-red-400 border border-red-800";
+        ? "text-base font-bold px-3 py-1 rounded-lg bg-amber-950 text-amber-400 border border-amber-800"
+        : "text-base font-bold px-3 py-1 rounded-lg bg-red-950 text-red-400 border border-red-800";
 
       const sList = document.getElementById('revStrengths');
       sList.innerHTML = '';
@@ -450,7 +642,8 @@
     async function runRefinement() {
       const prevScore = currentReview.score;
       document.getElementById('kpiStatus').textContent = "Refining...";
-      setStatus("✨ Writer Agent is applying feedback...");
+      setSidebarAgent('Writer (Refining)', true);
+      setStatus("Writer Agent is applying editorial feedback...");
 
       try {
         const res = await fetch('/api/refine', {
@@ -465,11 +658,29 @@
         await runReviewStep();
 
         document.getElementById('kpiStatus').textContent = "Refined";
-        setStatus(`✅ Refined & re-scored: ${prevScore}/10 → ${currentReview.score}/10`);
+        setSidebarAgent('Idle', false);
+        setStatus(`Refined & re-scored: ${prevScore}/10 → ${currentReview.score}/10`);
         setTimeout(clearStatus, 4000);
       } catch (err) {
         setStatus(err.message, "error");
+        setSidebarAgent('Idle', false);
       }
+    }
+
+    function toggleSpeak() {
+      if (!currentArticle || !('speechSynthesis' in window)) return;
+      const btn = document.getElementById('speakBtn');
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        btn.textContent = '🔊 Listen';
+        return;
+      }
+      const text = `${currentArticle.title}. ${currentArticle.hook}. ${currentArticle.body}. ${currentArticle.call_to_action}`;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 1.0;
+      utter.onend = () => { btn.textContent = '🔊 Listen'; };
+      btn.textContent = '⏹ Stop';
+      window.speechSynthesis.speak(utter);
     }
 
     function toggleEditMode() {
@@ -477,7 +688,7 @@
       isEditing = !isEditing;
       document.getElementById('readView').classList.toggle('hidden', isEditing);
       document.getElementById('editView').classList.toggle('hidden', !isEditing);
-      document.getElementById('editToggleBtn').textContent = isEditing ? '✖ Cancel' : '✏️ Edit';
+      document.getElementById('editToggleBtn').textContent = isEditing ? 'Cancel' : '✏️ Edit';
       if (isEditing) {
         document.getElementById('editTitle').value = currentArticle.title;
         document.getElementById('editHook').value = currentArticle.hook;
@@ -499,7 +710,7 @@
       const text = `${currentArticle.title}\n\n${currentArticle.hook}\n\n${currentArticle.body}\n\n${currentArticle.call_to_action}`;
       await navigator.clipboard.writeText(text);
       const old = btn.textContent;
-      btn.textContent = "✅ Copied!";
+      btn.textContent = "Copied!";
       setTimeout(() => btn.textContent = old, 1800);
     }
 
@@ -513,7 +724,8 @@
       localStorage.setItem('agentdesk_archive', JSON.stringify(archive));
       updateArchiveCounts();
       renderArchive();
-      setStatus("💾 Saved to browser archive!");
+      renderAnalytics();
+      setStatus("Saved to library.");
       setTimeout(clearStatus, 2500);
     }
 
@@ -522,29 +734,78 @@
       localStorage.removeItem('agentdesk_archive');
       updateArchiveCounts();
       renderArchive();
+      renderAnalytics();
     }
 
     function renderArchive() {
       const list = document.getElementById('archiveList');
-      if (!archive.length) {
-        list.innerHTML = '<p class="text-slate-400 text-sm">No articles saved yet. Generate and save an article from the Active Pipeline.</p>';
+      const query = (document.getElementById('archiveSearch')?.value || '').toLowerCase();
+      const filtered = archive.filter(i =>
+        i.article.title.toLowerCase().includes(query) ||
+        i.article.body.toLowerCase().includes(query)
+      );
+
+      if (!filtered.length) {
+        list.innerHTML = `<p class="text-slate-400 text-sm">${archive.length ? 'No articles match your search.' : 'No articles saved yet. Generate and save an article from the Editorial Studio.'}</p>`;
         return;
       }
       list.innerHTML = '';
-      archive.forEach(item => {
+      filtered.forEach(item => {
         const card = document.createElement('div');
-        card.className = "bg-slate-900 border border-slate-800 rounded-xl p-5";
+        card.className = "bg-slate-900/70 border border-slate-800 rounded-2xl p-5";
         card.innerHTML = `
           <div class="flex justify-between items-center mb-2">
-            <h3 class="font-bold text-indigo-400"></h3>
+            <h3 class="font-editorial text-lg font-semibold text-white"></h3>
             <span class="text-xs text-slate-400"></span>
           </div>
-          <p class="text-sm text-slate-300 whitespace-pre-line"></p>
+          <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed"></p>
         `;
         card.querySelector('h3').textContent = item.article.title;
         card.querySelector('span').textContent = `Score: ${item.review.score}/10 • ${item.time}`;
         card.querySelector('p').textContent = item.article.body;
         list.appendChild(card);
+      });
+    }
+
+    function renderAnalytics() {
+      const bars = document.getElementById('analyticsBars');
+      if (!archive.length) {
+        document.getElementById('statAvgScore').textContent = 'N/A';
+        document.getElementById('statMaxScore').textContent = 'N/A';
+        document.getElementById('statTotalWords').textContent = '0';
+        bars.innerHTML = '<p class="text-sm text-slate-400">Save at least one article to view score analytics.</p>';
+        return;
+      }
+
+      const scores = archive.map(i => i.review.score);
+      const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
+      const max = Math.max(...scores);
+      const totalWords = archive.reduce((sum, i) => {
+        const w = `${i.article.title} ${i.article.hook} ${i.article.body} ${i.article.call_to_action}`.trim().split(/\s+/).length;
+        return sum + w;
+      }, 0);
+
+      document.getElementById('statAvgScore').textContent = `${avg} / 10`;
+      document.getElementById('statMaxScore').textContent = `${max} / 10`;
+      document.getElementById('statTotalWords').textContent = totalWords;
+
+      bars.innerHTML = '';
+      archive.forEach(item => {
+        const pct = Math.min(100, item.review.score * 10);
+        const color = item.review.score >= 8 ? 'bg-emerald-500' : item.review.score >= 5 ? 'bg-amber-500' : 'bg-red-500';
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-200 font-medium truncate pr-4"></span>
+            <span class="text-slate-400 shrink-0"></span>
+          </div>
+          <div class="w-full bg-slate-950 rounded-full h-2.5 border border-slate-800">
+            <div class="${color} h-2.5 rounded-full" style="width: ${pct}%"></div>
+          </div>
+        `;
+        row.querySelectorAll('span')[0].textContent = item.article.title;
+        row.querySelectorAll('span')[1].textContent = `${item.review.score}/10`;
+        bars.appendChild(row);
       });
     }
 
