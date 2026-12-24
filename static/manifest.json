@@ -1,0 +1,24 @@
+{
+  "name": "AgentDesk — Editorial AI Studio",
+  "short_name": "AgentDesk",
+  "description": "Autonomous multi-agent content studio for trend research, drafting, and editorial review.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

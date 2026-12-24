@@ -12,6 +12,12 @@
     body { font-family: 'Inter', sans-serif; }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
   </style>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <button id="installAppBtn" onclick="installPWA()" class="hidden w-full text-left px-3 py-2 rounded-lg bg-indigo-600/20 border border-indigo-500/50 hover:bg-indigo-600 text-indigo-200 hover:text-white transition">
+  📲 Install AgentDesk App
+</button>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col md:flex-row selection:bg-indigo-500/30">
 
@@ -820,6 +826,29 @@
       a.download = `${currentArticle.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.${ext}`;
       a.click();
     }
+    // Register Service Worker for instant app loading
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+
+// Capture native browser install prompt
+let deferredPrompt = null;
+const installBtn = document.getElementById("installAppBtn");
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (installBtn) installBtn.classList.remove("hidden");
+});
+
+async function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  if (installBtn) installBtn.classList.add("hidden");
+}
   </script>
 </body>
 </html>

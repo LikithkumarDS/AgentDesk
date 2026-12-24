@@ -46,7 +46,19 @@ def run_with_retry(fn, retries: int = 4, delay: int = 3):
             raise
 
 
-@app.get("/")
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
+
+@app.get("/manifest.json")
+def serve_manifest():
+    return FileResponse("static/manifest.json", media_type="application/manifest+json")
+
+
+@app.get("/sw.js")
+def serve_service_worker():
+    return FileResponse("static/sw.js", media_type="application/javascript")
 def serve_dashboard():
     return FileResponse("static/index.html")
 
