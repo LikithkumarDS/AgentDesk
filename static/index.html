@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AgentDesk — Editorial AI Studio</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,12 +15,6 @@
     body { font-family: 'Inter', sans-serif; }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
   </style>
-  <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#4f46e5" />
-  <link rel="apple-touch-icon" href="/static/icon-192.png" />
-  <button id="installAppBtn" onclick="installPWA()" class="hidden w-full text-left px-3 py-2 rounded-lg bg-indigo-600/20 border border-indigo-500/50 hover:bg-indigo-600 text-indigo-200 hover:text-white transition">
-  📲 Install AgentDesk App
-</button>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col md:flex-row selection:bg-indigo-500/30">
 
@@ -70,7 +67,7 @@
         </button>
       </nav>
 
-      <!-- Editorial Preferences (Classy & Useful) -->
+      <!-- Editorial Preferences -->
       <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-500 px-3 mb-2">Editorial Voice</p>
       <div class="space-y-2.5 px-1 mb-6 text-xs">
         <div>
@@ -93,7 +90,7 @@
         </div>
       </div>
 
-      <!-- Quick Actions -->
+      <!-- Studio Actions -->
       <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-500 px-3 mb-2">Studio Actions</p>
       <div class="space-y-1.5 text-xs mb-5">
         <button onclick="toggleFocusMode()" id="focusModeBtn" class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-indigo-500 text-slate-300 transition">
@@ -106,19 +103,10 @@
         <button onclick="exportAllArchive()" class="w-full text-left px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-emerald-600 text-slate-300 transition">
           Export Archive (.json)
         </button>
-        <button onclick="resetPipeline()" class="w-full text-left px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-slate-600 text-slate-300 transition">
-          New Session / Reset
-        </button>
-        <button onclick="exportAllArchive()" class="w-full text-left px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-emerald-600 text-slate-300 transition">
-          Export Archive (.json)
-        </button>
-        <!-- 👇 PASTE IT RIGHT HERE 👇 -->
-        <button id="installAppBtn" onclick="installPWA()" class="hidden w-full flex items-center justify-between px-3 py-2 rounded-lg bg-indigo-600/20 border border-indigo-500/40 hover:bg-indigo-600 text-indigo-200 hover:text-white transition text-xs">
+        <button id="installAppBtn" onclick="installPWA()" class="hidden w-full flex items-center justify-between px-3 py-2 rounded-lg bg-indigo-600/20 border border-indigo-500/40 hover:bg-indigo-600 text-indigo-200 hover:text-white transition">
           <span>Install App</span>
           <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/30">PWA</span>
         </button>
-      </div>
-    </div>
       </div>
     </div>
 
@@ -163,7 +151,6 @@
 
     <!-- TAB 1: ACTIVE PIPELINE -->
     <section id="tab-pipeline">
-      <!-- Search & Controls -->
       <div id="researchCard" class="bg-slate-900/70 border border-slate-800/90 rounded-2xl p-5 sm:p-6 mb-6">
         <label class="block text-sm font-medium text-slate-200 mb-2.5">1. Discover Trends in Your Niche</label>
         <div class="flex flex-col sm:flex-row gap-3 mb-3.5">
@@ -207,7 +194,6 @@
 
       <!-- Workspace: Article + Review -->
       <div id="workspaceSection" class="hidden grid gap-6 lg:grid-cols-5">
-        <!-- Article Card -->
         <div id="articleCol" class="lg:col-span-3 bg-slate-900/70 border border-slate-800/90 rounded-2xl p-6 sm:p-7">
           <div class="flex flex-wrap justify-between items-center gap-2 mb-5 pb-3 border-b border-slate-800/80">
             <div class="flex items-center gap-2">
@@ -224,7 +210,6 @@
             </div>
           </div>
 
-          <!-- Read Mode -->
           <div id="readView">
             <h3 id="artTitle" class="font-editorial text-2xl sm:text-3xl font-bold text-white leading-snug mb-3"></h3>
             <p id="artHook" class="text-indigo-200/90 italic border-l-2 border-indigo-500 pl-3.5 mb-5 text-sm leading-relaxed"></p>
@@ -235,7 +220,6 @@
             </div>
           </div>
 
-          <!-- Inline Edit Mode -->
           <div id="editView" class="hidden space-y-3 mb-6">
             <input id="editTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-semibold" />
             <textarea id="editHook" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"></textarea>
@@ -247,22 +231,13 @@
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button onclick="copyArticle(this)" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium py-2.5 rounded-xl transition">
-              Copy Text
-            </button>
-            <button onclick="saveToArchive()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium py-2.5 rounded-xl transition">
-              Save to Library
-            </button>
-            <button onclick="downloadArticle('txt')" class="bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-medium py-2.5 rounded-xl transition">
-              Export .TXT
-            </button>
-            <button onclick="downloadArticle('md')" class="bg-teal-600/90 hover:bg-teal-500 text-white text-xs font-medium py-2.5 rounded-xl transition">
-              Export .MD
-            </button>
+            <button onclick="copyArticle(this)" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium py-2.5 rounded-xl transition">Copy Text</button>
+            <button onclick="saveToArchive()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium py-2.5 rounded-xl transition">Save to Library</button>
+            <button onclick="downloadArticle('txt')" class="bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-medium py-2.5 rounded-xl transition">Export .TXT</button>
+            <button onclick="downloadArticle('md')" class="bg-teal-600/90 hover:bg-teal-500 text-white text-xs font-medium py-2.5 rounded-xl transition">Export .MD</button>
           </div>
         </div>
 
-        <!-- Review Card -->
         <div id="reviewCard" class="lg:col-span-2 bg-slate-900/70 border border-slate-800/90 rounded-2xl p-6 h-fit">
           <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-800/80">
             <h2 class="text-base font-semibold text-white">Editorial Audit</h2>
@@ -283,585 +258,4 @@
               <p id="revSuggestions" class="text-slate-300 text-xs leading-relaxed"></p>
             </div>
             <div>
-              <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1.5">Fact-Check Notes</p>
-              <p id="revFactCheck" class="text-slate-400 text-xs leading-relaxed"></p>
-            </div>
-          </div>
-
-          <button id="refineBtn" onclick="runRefinement()"
-                  class="mt-6 w-full bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium py-2.5 rounded-xl transition shadow-lg shadow-amber-600/10">
-            Apply Feedback & Re-Score
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: ARCHIVE -->
-    <section id="tab-archive" class="hidden">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-        <h2 class="text-xl font-semibold text-white">Saved Library</h2>
-        <div class="flex gap-2">
-          <input id="archiveSearch" oninput="renderArchive()" type="text" placeholder="Search saved articles..."
-                 class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-          <button onclick="clearArchive()" class="text-xs text-red-400 hover:text-red-300 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
-            Clear All
-          </button>
-        </div>
-      </div>
-      <div id="archiveList" class="space-y-4"></div>
-    </section>
-
-    <!-- TAB 3: QUALITY ANALYTICS -->
-    <section id="tab-analytics" class="hidden space-y-6">
-      <h2 class="text-xl font-semibold text-white">Editorial Quality Analytics</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
-          <p class="text-xs text-slate-400 uppercase tracking-wider">Average Score</p>
-          <p id="statAvgScore" class="text-2xl font-bold text-amber-400 mt-1">N/A</p>
-        </div>
-        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
-          <p class="text-xs text-slate-400 uppercase tracking-wider">Highest Score</p>
-          <p id="statMaxScore" class="text-2xl font-bold text-emerald-400 mt-1">N/A</p>
-        </div>
-        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
-          <p class="text-xs text-slate-400 uppercase tracking-wider">Total Words Archived</p>
-          <p id="statTotalWords" class="text-2xl font-bold text-indigo-400 mt-1">0</p>
-        </div>
-      </div>
-
-      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
-        <h3 class="text-sm font-semibold text-slate-300 mb-4">Score Breakdown by Article</h3>
-        <div id="analyticsBars" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: AGENT ARCHITECTURE -->
-    <section id="tab-agents" class="hidden space-y-6">
-      <div>
-        <h2 class="text-xl font-semibold text-white">Multi-Agent Architecture</h2>
-        <p class="text-sm text-slate-400 mt-1">Specialized AI agents communicating through strict Pydantic JSON contracts.</p>
-      </div>
-
-      <div class="grid gap-4 md:grid-cols-3">
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
-          <span class="text-[11px] font-semibold bg-indigo-950 text-indigo-300 border border-indigo-800 px-2.5 py-1 rounded-full">01 • Researcher</span>
-          <h3 class="text-base font-semibold text-white mt-3 mb-2">Trend Scout Agent</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Analyzes the niche and returns 3 structured <code class="text-indigo-300">Topic</code> objects (<code class="text-slate-300">title</code>, <code class="text-slate-300">description</code>, <code class="text-slate-300">why_now</code>) validated by <code class="text-indigo-300">TopicReport</code>.</p>
-        </div>
-
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
-          <span class="text-[11px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800 px-2.5 py-1 rounded-full">02 • Writer</span>
-          <h3 class="text-base font-semibold text-white mt-3 mb-2">Writer & Refiner Agent</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Crafts a structured <code class="text-emerald-300">ContentPiece</code> (<code class="text-slate-300">title</code>, <code class="text-slate-300">hook</code>, <code class="text-slate-300">body</code>, <code class="text-slate-300">call_to_action</code>) tuned to the selected audience, format, and tone.</p>
-        </div>
-
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
-          <span class="text-[11px] font-semibold bg-amber-950 text-amber-300 border border-amber-800 px-2.5 py-1 rounded-full">03 • Critic</span>
-          <h3 class="text-base font-semibold text-white mt-3 mb-2">Editorial Director Agent</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Scores drafts 1–10 into a <code class="text-amber-300">ReviewReport</code> with strengths, weaknesses, and fact-check notes, driving the refinement loop.</p>
-        </div>
-      </div>
-
-      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 text-sm text-slate-300">
-        <p class="font-semibold text-white mb-1.5">Self-Correction Loop & API Resilience</p>
-        <p class="text-xs text-slate-400 leading-relaxed">Critiques are fed directly back into the Writer Agent for targeted revision, then automatically re-scored by the Reviewer Agent. The FastAPI backend includes exponential backoff retries for <code class="text-slate-300">503</code> and <code class="text-slate-300">429</code> rate spikes.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    const TAB_ORDER = ['pipeline', 'archive', 'analytics', 'agents'];
-    let currentTab = 'pipeline';
-    let topics = [];
-    let currentArticle = null;
-    let currentReview = null;
-    let isEditing = false;
-    let focusMode = false;
-    let archive = JSON.parse(localStorage.getItem('agentdesk_archive') || '[]');
-
-    renderArchive();
-    renderAnalytics();
-    updateArchiveCounts();
-
-    function updateArchiveCounts() {
-      document.getElementById('kpiSaved').textContent = archive.length;
-      document.getElementById('archiveCount').textContent = archive.length;
-      document.getElementById('mArchiveCount').textContent = archive.length;
-    }
-
-    function setSidebarAgent(label, active = false) {
-      const el = document.getElementById('sidebarAgentStatus');
-      el.textContent = `● ${label}`;
-      el.className = active ? "text-amber-400 font-medium animate-pulse" : "text-emerald-400 font-medium";
-    }
-
-    function switchTab(tab) {
-      currentTab = tab;
-      TAB_ORDER.forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`nav-${t}`).className = t === tab
-          ? "w-full flex items-center gap-2.5 text-left px-3 py-2.5 rounded-lg bg-indigo-600/90 text-white font-medium shadow-sm"
-          : "w-full flex items-center gap-2.5 text-left px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800/70 hover:text-white transition";
-        document.getElementById(`m-nav-${t}`).className = t === tab
-          ? "px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-medium"
-          : "px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300";
-      });
-      if (tab === 'analytics') renderAnalytics();
-    }
-
-    function toggleFocusMode() {
-      focusMode = !focusMode;
-      document.getElementById('kpiRow').classList.toggle('hidden', focusMode);
-      document.getElementById('researchCard').classList.toggle('hidden', focusMode);
-      document.getElementById('topicsSection').classList.toggle('hidden', focusMode || !topics.length);
-      document.getElementById('reviewCard').classList.toggle('hidden', focusMode);
-      const artCol = document.getElementById('articleCol');
-      artCol.className = focusMode
-        ? "lg:col-span-5 max-w-3xl mx-auto w-full bg-slate-900/90 border border-slate-800 rounded-2xl p-8 sm:p-10 shadow-2xl"
-        : "lg:col-span-3 bg-slate-900/70 border border-slate-800/90 rounded-2xl p-6 sm:p-7";
-      document.getElementById('focusBadge').textContent = focusMode ? "ON" : "OFF";
-      document.getElementById('focusBadge').className = focusMode
-        ? "text-[10px] px-1.5 py-0.5 rounded bg-indigo-600 text-white"
-        : "text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400";
-      if (focusMode) switchTab('pipeline');
-    }
-
-    function resetPipeline() {
-      if (focusMode) toggleFocusMode();
-      window.speechSynthesis?.cancel();
-      topics = [];
-      currentArticle = null;
-      currentReview = null;
-      document.getElementById('nicheInput').value = '';
-      document.getElementById('topicsSection').classList.add('hidden');
-      document.getElementById('workspaceSection').classList.add('hidden');
-      document.getElementById('kpiStatus').textContent = 'Idle';
-      document.getElementById('kpiTopics').textContent = '0';
-      document.getElementById('kpiScore').textContent = 'N/A';
-      setSidebarAgent('Idle', false);
-      clearStatus();
-      switchTab('pipeline');
-    }
-
-    function exportAllArchive() {
-      if (!archive.length) {
-        setStatus("No saved articles to export yet.", "error");
-        return;
-      }
-      const blob = new Blob([JSON.stringify(archive, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'agentdesk_archive.json';
-      a.click();
-    }
-
-    // Touch Swipe Gestures across tabs
-    let touchStartX = 0, touchStartY = 0;
-    const swipeArea = document.getElementById('swipeArea');
-    swipeArea.addEventListener('touchstart', e => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-    swipeArea.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      const dy = e.changedTouches[0].screenY - touchStartY;
-      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        const idx = TAB_ORDER.indexOf(currentTab);
-        const nextIdx = dx < 0 ? Math.min(TAB_ORDER.length - 1, idx + 1) : Math.max(0, idx - 1);
-        switchTab(TAB_ORDER[nextIdx]);
-      }
-    }, { passive: true });
-
-    // Keyboard Shortcuts
-    document.addEventListener('keydown', e => {
-      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-        e.preventDefault();
-        switchTab('pipeline');
-        document.getElementById('nicheInput').focus();
-      } else if (e.key === 'Escape') {
-        clearStatus();
-        if (isEditing) toggleEditMode();
-        if (focusMode) toggleFocusMode();
-      }
-    });
-    document.getElementById('nicheInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') runResearch();
-    });
-
-    function setStatus(msg, type = 'info') {
-      const el = document.getElementById('statusBanner');
-      el.className = type === 'error'
-        ? "mb-6 p-4 rounded-xl text-sm font-medium bg-red-950/60 border border-red-800 text-red-200"
-        : "mb-6 p-4 rounded-xl text-sm font-medium bg-indigo-950/60 border border-indigo-800 text-indigo-200";
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-
-    function clearStatus() {
-      document.getElementById('statusBanner').classList.add('hidden');
-    }
-
-    function quickNiche(name) {
-      document.getElementById('nicheInput').value = name;
-      runResearch();
-    }
-
-    async function runResearch() {
-      const niche = document.getElementById('nicheInput').value.trim();
-      if (!niche) return setStatus("Please enter a niche first.", "error");
-
-      document.getElementById('kpiStatus').textContent = "Scouting...";
-      setSidebarAgent('Researcher', true);
-      setStatus(`Researcher Agent is scouting trends for "${niche}"...`);
-      document.getElementById('researchBtn').disabled = true;
-
-      try {
-        const res = await fetch('/api/research', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ niche })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "Research failed");
-
-        topics = data.suggested_topics;
-        document.getElementById('kpiTopics').textContent = topics.length;
-        document.getElementById('kpiStatus').textContent = "Topics Ready";
-        setSidebarAgent('Idle', false);
-        renderTopics();
-        clearStatus();
-      } catch (err) {
-        setStatus(err.message, "error");
-        document.getElementById('kpiStatus').textContent = "Error";
-        setSidebarAgent('Idle', false);
-      } finally {
-        document.getElementById('researchBtn').disabled = false;
-      }
-    }
-
-    function renderTopics() {
-      const grid = document.getElementById('topicsGrid');
-      grid.innerHTML = '';
-      topics.forEach((t, i) => {
-        const card = document.createElement('div');
-        card.className = "bg-slate-900/70 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-500/80 transition";
-        card.innerHTML = `
-          <div>
-            <h3 class="font-semibold text-white mb-2"></h3>
-            <p class="text-xs text-slate-400 mb-3 leading-relaxed"></p>
-            <p class="text-xs text-amber-400/90"></p>
-          </div>
-          <button onclick="writeAndReview(${i})" class="mt-4 w-full bg-slate-800 hover:bg-indigo-600 text-white text-xs font-medium py-2.5 rounded-xl transition">
-            Draft This Angle
-          </button>
-        `;
-        card.querySelector('h3').textContent = t.title;
-        card.querySelectorAll('p')[0].textContent = t.description;
-        card.querySelectorAll('p')[1].textContent = `Why now: ${t.why_now}`;
-        grid.appendChild(card);
-      });
-      document.getElementById('topicsSection').classList.remove('hidden');
-    }
-
-    async function writeAndReview(index) {
-      const baseTopic = topics[index];
-      const tone = document.getElementById('toneSelect').value;
-      const length = document.getElementById('lengthSelect').value;
-      const audience = document.getElementById('audienceSelect').value;
-      const format = document.getElementById('formatSelect').value;
-
-      const topicPayload = {
-        ...baseTopic,
-        description: `${baseTopic.description} [Format: ${format} | Audience: ${audience} | Tone: ${tone} | Length: ${length}]`
-      };
-
-      document.getElementById('kpiStatus').textContent = "Drafting...";
-      setSidebarAgent('Writer', true);
-      setStatus(`Writer Agent is crafting "${baseTopic.title}" for ${audience}...`);
-
-      try {
-        const writeRes = await fetch('/api/write', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(topicPayload)
-        });
-        currentArticle = await writeRes.json();
-        if (!writeRes.ok) throw new Error(currentArticle.detail || "Writing failed");
-
-        renderArticle(currentArticle, "Draft v1");
-        document.getElementById('workspaceSection').classList.remove('hidden');
-
-        await runReviewStep();
-        document.getElementById('kpiStatus').textContent = "Complete";
-        setSidebarAgent('Idle', false);
-        clearStatus();
-      } catch (err) {
-        setStatus(err.message, "error");
-        document.getElementById('kpiStatus').textContent = "Error";
-        setSidebarAgent('Idle', false);
-      }
-    }
-
-    async function runReviewStep() {
-      document.getElementById('kpiStatus').textContent = "Auditing...";
-      setSidebarAgent('Reviewer', true);
-      setStatus("Editorial Director Agent is auditing draft quality...");
-
-      const revRes = await fetch('/api/review', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(currentArticle)
-      });
-      currentReview = await revRes.json();
-      if (!revRes.ok) throw new Error(currentReview.detail || "Review failed");
-
-      renderReview(currentReview);
-    }
-
-    function renderArticle(art, version) {
-      window.speechSynthesis?.cancel();
-      document.getElementById('speakBtn').textContent = '🔊 Listen';
-      if (isEditing) toggleEditMode();
-
-      document.getElementById('artTitle').textContent = art.title;
-      document.getElementById('artHook').textContent = art.hook;
-      document.getElementById('artBody').textContent = art.body;
-      document.getElementById('artCta').textContent = art.call_to_action;
-      document.getElementById('versionBadge').textContent = version;
-
-      const words = `${art.title} ${art.hook} ${art.body} ${art.call_to_action}`.trim().split(/\s+/).length;
-      const mins = Math.max(1, Math.round(words / 200));
-      document.getElementById('wordCountBadge').textContent = `${words} words • ${mins} min read`;
-    }
-
-    function renderReview(rev) {
-      document.getElementById('kpiScore').textContent = `${rev.score}/10`;
-      const badge = document.getElementById('scoreBadge');
-      badge.textContent = `${rev.score}/10`;
-      badge.className = rev.score >= 8
-        ? "text-base font-bold px-3 py-1 rounded-lg bg-emerald-950 text-emerald-400 border border-emerald-800"
-        : rev.score >= 5
-        ? "text-base font-bold px-3 py-1 rounded-lg bg-amber-950 text-amber-400 border border-amber-800"
-        : "text-base font-bold px-3 py-1 rounded-lg bg-red-950 text-red-400 border border-red-800";
-
-      const sList = document.getElementById('revStrengths');
-      sList.innerHTML = '';
-      rev.strengths.forEach(s => { const li = document.createElement('li'); li.textContent = s; sList.appendChild(li); });
-
-      const wList = document.getElementById('revWeaknesses');
-      wList.innerHTML = '';
-      rev.weaknesses.forEach(w => { const li = document.createElement('li'); li.textContent = w; wList.appendChild(li); });
-
-      document.getElementById('revSuggestions').textContent = rev.improvement_suggestions;
-      document.getElementById('revFactCheck').textContent = rev.fact_check_notes;
-      document.getElementById('refineBtn').classList.toggle('hidden', rev.score >= 9);
-    }
-
-    async function runRefinement() {
-      const prevScore = currentReview.score;
-      document.getElementById('kpiStatus').textContent = "Refining...";
-      setSidebarAgent('Writer (Refining)', true);
-      setStatus("Writer Agent is applying editorial feedback...");
-
-      try {
-        const res = await fetch('/api/refine', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ article: currentArticle, review: currentReview })
-        });
-        currentArticle = await res.json();
-        if (!res.ok) throw new Error(currentArticle.detail || "Refinement failed");
-
-        renderArticle(currentArticle, "Refined Final");
-        await runReviewStep();
-
-        document.getElementById('kpiStatus').textContent = "Refined";
-        setSidebarAgent('Idle', false);
-        setStatus(`Refined & re-scored: ${prevScore}/10 → ${currentReview.score}/10`);
-        setTimeout(clearStatus, 4000);
-      } catch (err) {
-        setStatus(err.message, "error");
-        setSidebarAgent('Idle', false);
-      }
-    }
-
-    function toggleSpeak() {
-      if (!currentArticle || !('speechSynthesis' in window)) return;
-      const btn = document.getElementById('speakBtn');
-      if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-        btn.textContent = '🔊 Listen';
-        return;
-      }
-      const text = `${currentArticle.title}. ${currentArticle.hook}. ${currentArticle.body}. ${currentArticle.call_to_action}`;
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.rate = 1.0;
-      utter.onend = () => { btn.textContent = '🔊 Listen'; };
-      btn.textContent = '⏹ Stop';
-      window.speechSynthesis.speak(utter);
-    }
-
-    function toggleEditMode() {
-      if (!currentArticle) return;
-      isEditing = !isEditing;
-      document.getElementById('readView').classList.toggle('hidden', isEditing);
-      document.getElementById('editView').classList.toggle('hidden', !isEditing);
-      document.getElementById('editToggleBtn').textContent = isEditing ? 'Cancel' : '✏️ Edit';
-      if (isEditing) {
-        document.getElementById('editTitle').value = currentArticle.title;
-        document.getElementById('editHook').value = currentArticle.hook;
-        document.getElementById('editBody').value = currentArticle.body;
-        document.getElementById('editCta').value = currentArticle.call_to_action;
-      }
-    }
-
-    function saveInlineEdit() {
-      currentArticle.title = document.getElementById('editTitle').value;
-      currentArticle.hook = document.getElementById('editHook').value;
-      currentArticle.body = document.getElementById('editBody').value;
-      currentArticle.call_to_action = document.getElementById('editCta').value;
-      renderArticle(currentArticle, "Edited");
-    }
-
-    async function copyArticle(btn) {
-      if (!currentArticle) return;
-      const text = `${currentArticle.title}\n\n${currentArticle.hook}\n\n${currentArticle.body}\n\n${currentArticle.call_to_action}`;
-      await navigator.clipboard.writeText(text);
-      const old = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => btn.textContent = old, 1800);
-    }
-
-    function saveToArchive() {
-      if (!currentArticle || !currentReview) return;
-      archive.unshift({
-        article: currentArticle,
-        review: currentReview,
-        time: new Date().toLocaleString()
-      });
-      localStorage.setItem('agentdesk_archive', JSON.stringify(archive));
-      updateArchiveCounts();
-      renderArchive();
-      renderAnalytics();
-      setStatus("Saved to library.");
-      setTimeout(clearStatus, 2500);
-    }
-
-    function clearArchive() {
-      archive = [];
-      localStorage.removeItem('agentdesk_archive');
-      updateArchiveCounts();
-      renderArchive();
-      renderAnalytics();
-    }
-
-    function renderArchive() {
-      const list = document.getElementById('archiveList');
-      const query = (document.getElementById('archiveSearch')?.value || '').toLowerCase();
-      const filtered = archive.filter(i =>
-        i.article.title.toLowerCase().includes(query) ||
-        i.article.body.toLowerCase().includes(query)
-      );
-
-      if (!filtered.length) {
-        list.innerHTML = `<p class="text-slate-400 text-sm">${archive.length ? 'No articles match your search.' : 'No articles saved yet. Generate and save an article from the Editorial Studio.'}</p>`;
-        return;
-      }
-      list.innerHTML = '';
-      filtered.forEach(item => {
-        const card = document.createElement('div');
-        card.className = "bg-slate-900/70 border border-slate-800 rounded-2xl p-5";
-        card.innerHTML = `
-          <div class="flex justify-between items-center mb-2">
-            <h3 class="font-editorial text-lg font-semibold text-white"></h3>
-            <span class="text-xs text-slate-400"></span>
-          </div>
-          <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed"></p>
-        `;
-        card.querySelector('h3').textContent = item.article.title;
-        card.querySelector('span').textContent = `Score: ${item.review.score}/10 • ${item.time}`;
-        card.querySelector('p').textContent = item.article.body;
-        list.appendChild(card);
-      });
-    }
-
-    function renderAnalytics() {
-      const bars = document.getElementById('analyticsBars');
-      if (!archive.length) {
-        document.getElementById('statAvgScore').textContent = 'N/A';
-        document.getElementById('statMaxScore').textContent = 'N/A';
-        document.getElementById('statTotalWords').textContent = '0';
-        bars.innerHTML = '<p class="text-sm text-slate-400">Save at least one article to view score analytics.</p>';
-        return;
-      }
-
-      const scores = archive.map(i => i.review.score);
-      const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
-      const max = Math.max(...scores);
-      const totalWords = archive.reduce((sum, i) => {
-        const w = `${i.article.title} ${i.article.hook} ${i.article.body} ${i.article.call_to_action}`.trim().split(/\s+/).length;
-        return sum + w;
-      }, 0);
-
-      document.getElementById('statAvgScore').textContent = `${avg} / 10`;
-      document.getElementById('statMaxScore').textContent = `${max} / 10`;
-      document.getElementById('statTotalWords').textContent = totalWords;
-
-      bars.innerHTML = '';
-      archive.forEach(item => {
-        const pct = Math.min(100, item.review.score * 10);
-        const color = item.review.score >= 8 ? 'bg-emerald-500' : item.review.score >= 5 ? 'bg-amber-500' : 'bg-red-500';
-        const row = document.createElement('div');
-        row.innerHTML = `
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-slate-200 font-medium truncate pr-4"></span>
-            <span class="text-slate-400 shrink-0"></span>
-          </div>
-          <div class="w-full bg-slate-950 rounded-full h-2.5 border border-slate-800">
-            <div class="${color} h-2.5 rounded-full" style="width: ${pct}%"></div>
-          </div>
-        `;
-        row.querySelectorAll('span')[0].textContent = item.article.title;
-        row.querySelectorAll('span')[1].textContent = `${item.review.score}/10`;
-        bars.appendChild(row);
-      });
-    }
-
-    function downloadArticle(ext = 'txt') {
-      if (!currentArticle) return;
-      const content = ext === 'md'
-        ? `# ${currentArticle.title}\n\n> ${currentArticle.hook}\n\n${currentArticle.body}\n\n**Call to Action:** ${currentArticle.call_to_action}`
-        : `TITLE: ${currentArticle.title}\n\nHOOK:\n${currentArticle.hook}\n\nBODY:\n${currentArticle.body}\n\nCALL TO ACTION:\n${currentArticle.call_to_action}`;
-      const blob = new Blob([content], { type: 'text/plain' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${currentArticle.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.${ext}`;
-      a.click();
-    }
-    // Register Service Worker for instant app loading
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
-  });
-}
-
-// Capture native browser install prompt
-let deferredPrompt = null;
-const installBtn = document.getElementById("installAppBtn");
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  if (installBtn) installBtn.classList.remove("hidden");
-});
-
-async function installPWA() {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt = null;
-  if (installBtn) installBtn.classList.add("hidden");
-}
-  </script>
-</body>
-</html>
+              <p class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1.
