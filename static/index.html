@@ -106,6 +106,19 @@
         <button onclick="exportAllArchive()" class="w-full text-left px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-emerald-600 text-slate-300 transition">
           Export Archive (.json)
         </button>
+        <button onclick="resetPipeline()" class="w-full text-left px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-slate-600 text-slate-300 transition">
+          New Session / Reset
+        </button>
+        <button onclick="exportAllArchive()" class="w-full text-left px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-emerald-600 text-slate-300 transition">
+          Export Archive (.json)
+        </button>
+        <!-- 👇 PASTE IT RIGHT HERE 👇 -->
+        <button id="installAppBtn" onclick="installPWA()" class="hidden w-full flex items-center justify-between px-3 py-2 rounded-lg bg-indigo-600/20 border border-indigo-500/40 hover:bg-indigo-600 text-indigo-200 hover:text-white transition text-xs">
+          <span>Install App</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/30">PWA</span>
+        </button>
+      </div>
+    </div>
       </div>
     </div>
 
